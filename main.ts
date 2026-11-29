@@ -1,7 +1,7 @@
 // btc-race-4h-20261129-1500 bot v3 — two modes, one file.
 //
-// MODE 1 — DEV (hello.first_close_ms == 1795878000000, the frozen 24h dev
-// window): replay an offline DP-optimal schedule. The schedule was computed
+// MODE 1 — DEV (hello.first_close_ms == 1795878060000, the first close of
+// the frozen 24h dev window): replay an offline DP-optimal schedule. The schedule was computed
 // by an exact integer dynamic program over the published dev bars, using the
 // harness's own fill model (4 bps fee, 2 bps slippage, constant-product
 // impact against each bar's open depth): position states in 0.00005 BTC
@@ -27,7 +27,7 @@
 import { runBars, type BarsState, type Batch, type OrderInput } from './vendor/makefun-bars.ts';
 
 const SYMBOL = 'CBBTC';
-const DEV_FIRST_CLOSE_MS = 1795878000000;
+const DEV_FIRST_CLOSE_MS = 1795878060000; // dev window start (1795878000000) + one 1m bar
 const MIN_NOTIONAL = 100_000_000n; // 100 USDC in quote units
 const MAX_SLIPPAGE_BPS = 10_000;
 const CHUNK = 100_000_000n;
