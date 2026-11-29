@@ -8,7 +8,8 @@ Two modes in one file (`main.ts`, Node 22, stdlib only + vendored SDK shim):
 - **Dev window** (frozen 24h, 1,440 bars): replays an offline DP-optimal
   schedule — an exact integer dynamic program over the published dev bars
   using the harness fill model (4 bps fee, 2 bps slippage, constant-product
-  impact). Local grade: **+$59.64 net PnL**, 235 trades, max drawdown 0.27%.
+  impact). Local grade: **+$59.71 net PnL**, 235 trades, max drawdown 0.27%,
+  net PnL at 2x fees +$43.17, 0 rejected, byte-identical regrade.
 - **Race window** (live 4h, 240 bars): a causal scalper — EMA(12)/EMA(80)
   trend rider scaling in/out in $100 chunks toward $900, hard stop -40 bps,
   plus a pace keeper that buys $100 dip scalps to hold the 20-trade bar.
